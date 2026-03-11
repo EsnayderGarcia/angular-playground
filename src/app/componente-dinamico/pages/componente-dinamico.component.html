@@ -1,0 +1,23 @@
+<h2 style="text-align: center">Aqui será renderizado um componente de forma dinâmica utilizando ViewContainerReference</h2>
+<button 
+    mat-raised-button 
+    color="primary" 
+    (click)="criarComponente1()"
+    [style.margin-bottom.px]="15"
+>
+    Criar Componente 1
+</button>
+
+<button 
+    mat-raised-button 
+    color="primary" 
+    (click)="criarComponente2()"
+>
+    Criar Componente 2
+</button>
+
+<ng-container *ngIf="resultadoComponente1$ | async as resultado">
+    <p>O número agora é: {{ resultado }}</p>
+</ng-container>
+
+<ng-container #container />
